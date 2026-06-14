@@ -1,0 +1,51 @@
+class ContaBanco:
+    def __init__(self, saldo_atual: float, nome_cliente: str, senha_cliente: str, agencia_cliente: str, numero_conta: str):
+        if saldo_atual < 0:
+            raise ValueError("Saldo inicial não pode ser negativo.")
+        self.saldo_atual = saldo_atual
+        self.nome_cliente = nome_cliente.strip()
+        self.senha_cliente = senha_cliente
+        self.agencia_cliente = agencia_cliente.strip()
+        self.numero_conta = numero_conta.strip()
+
+    def sacar_valor(self, valor: float) -> bool:
+        """Deduz o valor do saldo, se for positivo e houver saldo suficiente"""
+        if valor > 0 and valor <= self.saldo_atual:
+            self.saldo_atual -= valor
+            return True
+        return False
+
+    def depositar_valor(self, valor: float) -> bool:
+        """Adiciona valor ao saldo — só aceita valores positivos"""
+        if valor > 0:
+            self.saldo_atual += valor
+            return True
+        return False
+
+    def validar_senha(self, senha_digitada: str) -> bool:
+        """Verifica se a senha está correta para acesso"""
+        return self.senha_cliente == senha_digitada
+
+    def ver_saldo(self) -> float:
+        """Retorna o saldo atual para consulta"""
+        return self.saldo_atual
+
+
+# Teste pronto para rodar
+if __name__ == "__main__":
+    # Cria a conta com seus dados
+    conta = ContaBanco(
+        saldo_atual=1000.00,
+        nome_cliente="Paola Mendes",
+        senha_cliente="123456",
+        agencia_cliente="0042",
+        numero_conta="98765-1"
+    )
+
+    print("=== Teste da Conta Bancária ===")
+    print("Senha correta?", conta.validar_senha("123456"))
+    print("Saque de R$200:", conta.sacar_valor(200))
+    print("Saldo após saque:", conta.ver_saldo())
+    print("Depósito de R$350:", conta.depositar_valor(350))
+    print("Saldo final:", conta.ver_saldo())
+    print("Saque maior que saldo:", conta.sacar_valor(2000))
